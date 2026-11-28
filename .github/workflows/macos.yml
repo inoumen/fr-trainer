@@ -13,11 +13,13 @@ jobs:
   dmg:
     runs-on: macos-15
     timeout-minutes: 45
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/src-tauri/target
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
@@ -33,18 +35,23 @@ jobs:
       - name: Verify both architectures and the app signature
         shell: bash
         run: |
-          shopt -s nullglob
-          images=(src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg)
-          test "${#images[@]}" -eq 1
-          mountpoint=$(mktemp -d)
-          hdiutil attach -readonly -nobrowse -mountpoint "$mountpoint" "${images[0]}"
-          trap 'hdiutil detach "$mountpoint"' EXIT
-          app="$mountpoint/French Fluency Trainer.app"
+          set -E
+          trap 'echo "::error::Failed: $BASH_COMMAND"' ERR
+          app=$(find src-tauri/target -type d -name 'French Fluency Trainer.app' -path '*/bundle/macos/*' -print -quit)
+          test -n "$app"
           executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
           lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/$executable"
           codesign --verify --deep --strict "$app"
+      - name: Verify the disk image checksum
+        shell: bash
+        run: |
+          set -E
+          trap 'echo "::error::Failed: $BASH_COMMAND"' ERR
+          image=$(find src-tauri/target -type f -name '*.dmg' -path '*/bundle/dmg/*' -print -quit)
+          test -n "$image"
+          hdiutil verify "$image"
       - uses: actions/upload-artifact@v4
         with:
           name: french-fluency-trainer-macos-universal
-          path: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          path: src-tauri/target/**/bundle/dmg/*.dmg
           if-no-files-found: error
