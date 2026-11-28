@@ -40,7 +40,12 @@ jobs:
           app=$(find src-tauri/target -type d -name 'French Fluency Trainer.app' -path '*/bundle/macos/*' -print -quit)
           test -n "$app"
           executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
-          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/$executable"
+          architectures=$(lipo -archs "$app/Contents/MacOS/$executable")
+          if [[ " $architectures " != *" arm64 "* || " $architectures " != *" x86_64 "* ]]; then
+            echo "::error::Expected arm64 and x86_64. Found: $architectures"
+            exit 1
+          fi
+          echo "Verified architectures: $architectures"
           codesign --verify --deep --strict "$app"
       - name: Verify the disk image checksum
         shell: bash
