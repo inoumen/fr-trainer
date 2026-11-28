@@ -1,0 +1,50 @@
+name: Universal macOS build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/macos.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install Rust targets
+        run: rustup target add --toolchain stable aarch64-apple-darwin x86_64-apple-darwin
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Build the universal disk image
+        env:
+          RUSTUP_TOOLCHAIN: stable
+        run: npm run tauri -- build --target universal-apple-darwin -- --locked
+      - name: Verify both architectures and the app signature
+        shell: bash
+        run: |
+          shopt -s nullglob
+          images=(src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg)
+          test "${#images[@]}" -eq 1
+          mountpoint=$(mktemp -d)
+          hdiutil attach -readonly -nobrowse -mountpoint "$mountpoint" "${images[0]}"
+          trap 'hdiutil detach "$mountpoint"' EXIT
+          app="$mountpoint/French Fluency Trainer.app"
+          executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/$executable"
+          codesign --verify --deep --strict "$app"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: french-fluency-trainer-macos-universal
+          path: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error

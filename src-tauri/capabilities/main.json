@@ -1,0 +1,1 @@
+{"identifier":"main","description":"Local learning database","windows":["main"],"permissions":["core:default","sql:default","sql:allow-execute"]}

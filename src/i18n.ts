@@ -1,0 +1,157 @@
+import type { Locale, Skill } from './model';
+
+export const languageNames: Record<Locale, string> = { ru: 'Русский', uk: 'Українська', en: 'English', pl: 'Polski' };
+const column: Record<Locale, 0 | 1 | 2 | 3> = { ru: 0, uk: 1, en: 2, pl: 3 };
+
+const messages = {
+  train: ['Тренировка', 'Тренування', 'Training', 'Trening'],
+  progress: ['Прогресс', 'Прогрес', 'Progress', 'Postępy'],
+  profile: ['Профиль', 'Профіль', 'Profile', 'Profil'],
+  daily: ['Ежедневная', 'Щоденне тренування', 'Daily training', 'Codzienny trening'],
+  focus: ['Лаборатория', 'Лабораторія', 'Lab', 'Laboratorium'],
+  mixed: ['Смешанная', 'Змішане тренування', 'Mixed practice', 'Trening mieszany'],
+  answerFailed: ['Ответ не сохранился. Попробуй ещё раз.', 'Не вдалося зберегти відповідь. Спробуй ще раз.', 'Could not save your answer. Try again.', 'Nie udało się zapisać odpowiedzi. Spróbuj ponownie.'],
+  sessionProgress: ['Прогресс тренировки', 'Прогрес тренування', 'Session progress', 'Postęp treningu'],
+  options: ['Варианты ответа', 'Варіанти відповіді', 'Answer choices', 'Opcje odpowiedzi'],
+  answer: ['Твой ответ', 'Твоя відповідь', 'Your answer', 'Twoja odpowiedź'],
+  letters: ['Французские символы', 'Французькі символи', 'French characters', 'Francuskie znaki'],
+  correct: ['Верно', 'Правильно', 'Correct', 'Poprawnie'],
+  incorrect: ['Разберём ответ', 'Розберімо відповідь', 'Review the answer', 'Sprawdźmy odpowiedź'],
+  results: ['Итоги', 'Підсумок', 'Results', 'Podsumowanie'],
+  next: ['Дальше', 'Далі', 'Next', 'Dalej'],
+  saving: ['Сохраняем…', 'Зберігаємо…', 'Saving…', 'Zapisywanie…'],
+  check: ['Проверить', 'Перевірити', 'Check answer', 'Sprawdź odpowiedź'],
+  hint: ['Подсказка', 'Підказка', 'Hint', 'Podpowiedź'],
+  total: ['Всего ответов', 'Усього відповідей', 'Total answers', 'Wszystkie odpowiedzi'],
+  accuracy: ['Точность', 'Точність', 'Accuracy', 'Poprawność'],
+  today: ['Сегодня', 'Сьогодні', 'Today', 'Dzisiaj'],
+  due: ['Пора повторить', 'Час повторити', 'Review due', 'Czas na powtórkę'],
+  newSkill: ['Ещё не пройдено', 'Ще не опрацьовано', 'Not yet practiced', 'Jeszcze nie ćwiczono'],
+  vocabulary: ['Лексика', 'Лексика', 'Vocabulary', 'Słownictwo'],
+  noVocabulary: ['Здесь появятся выражения из выполненных упражнений.', 'Тут з’являться вирази з виконаних вправ.', 'Expressions from completed exercises will appear here.', 'Tutaj pojawią się wyrażenia z ukończonych ćwiczeń.'],
+  mistakes: ['Частые ошибки', 'Поширені помилки', 'Common mistakes', 'Częste błędy'],
+  download: ['Скачать историю ответов', 'Завантажити історію відповідей', 'Download answer history', 'Pobierz historię odpowiedzi'],
+  invalidProfile: ['Выбери хотя бы одну тему и укажи от 3 до 15 заданий.', 'Вибери принаймні одну тему й укажи від 3 до 15 завдань.', 'Choose at least one topic and set the session length to 3–15 exercises.', 'Wybierz co najmniej jeden temat i ustaw od 3 do 15 ćwiczeń na trening.'],
+  saved: ['Профиль сохранён.', 'Профіль збережено.', 'Profile saved.', 'Profil zapisany.'],
+  saveFailed: ['Профиль не сохранился. Попробуй ещё раз.', 'Не вдалося зберегти профіль. Спробуй ще раз.', 'Could not save your profile. Try again.', 'Nie udało się zapisać profilu. Spróbuj ponownie.'],
+  name: ['Имя', 'Ім’я', 'Name', 'Imię'],
+  level: ['Текущий уровень', 'Поточний рівень', 'Current level', 'Aktualny poziom'],
+  target: ['Цель', 'Мета', 'Target level', 'Poziom docelowy'],
+  practiceTopics: ['Темы для практики', 'Теми для практики', 'Practice topics', 'Tematy do ćwiczeń'],
+  length: ['Заданий за тренировку', 'Завдань за тренування', 'Exercises per session', 'Liczba ćwiczeń na trening'],
+  theme: ['Тема', 'Тема оформлення', 'Theme', 'Motyw'],
+  light: ['Светлая', 'Світла', 'Light', 'Jasny'],
+  dark: ['Тёмная', 'Темна', 'Dark', 'Ciemny'],
+  language: ['Язык приложения', 'Мова застосунку', 'App language', 'Język aplikacji'],
+  accents: ['Учитывать диакритические знаки', 'Враховувати діакритичні знаки', 'Require accent marks', 'Wymagaj znaków diakrytycznych'],
+  save: ['Сохранить', 'Зберегти', 'Save', 'Zapisz'],
+  loadFailed: ['Не удалось загрузить данные', 'Не вдалося завантажити дані', 'Could not load your data', 'Nie udało się wczytać danych'],
+  retry: ['Повторить загрузку', 'Спробувати ще раз', 'Try again', 'Spróbuj ponownie'],
+  loading: ['Загружаем тренировку…', 'Завантажуємо тренування…', 'Loading your training…', 'Wczytywanie treningu…'],
+  sections: ['Разделы', 'Розділи', 'Sections', 'Sekcje'],
+  french: ['Французский', 'Французька', 'French', 'Francuski'],
+  end: ['Завершить', 'Завершити', 'End session', 'Zakończ trening'],
+  back: ['К режимам', 'До режимів', 'Back to modes', 'Wróć do trybów'],
+  completed: ['Тренировка завершена', 'Тренування завершено', 'Session complete', 'Trening zakończony'],
+  score: ['Верных ответов: {correct} из {total}.', 'Правильних відповідей: {correct} з {total}.', 'Correct answers: {correct} of {total}.', 'Poprawne odpowiedzi: {correct} z {total}.'],
+  grammar: ['Грамматика', 'Граматика', 'Grammar', 'Gramatyka'],
+  intro: ['Выбирай вспомогательный глагол, вспоминай причастия и доводи согласование до автоматизма.', 'Добирай допоміжне дієслово, пригадуй дієприкметники й відпрацьовуй узгодження до автоматизму.', 'Practice choosing auxiliary verbs, recalling past participles, and making agreement automatic.', 'Ćwicz dobieranie czasowników posiłkowych, przypominanie sobie form imiesłowów i stosowanie zasad ich uzgadniania.'],
+  startDaily: ['Начать тренировку', 'Почати тренування', 'Start training', 'Rozpocznij trening'],
+  lab: ['Грамматическая лаборатория', 'Граматична лабораторія', 'Grammar lab', 'Laboratorium gramatyczne'],
+  labIntro: ['Выбери конструкцию для целевой практики.', 'Вибери конструкцію для цільової практики.', 'Choose a grammar construction to practice.', 'Wybierz konstrukcję gramatyczną do przećwiczenia.'],
+  construction: ['Конструкция', 'Конструкція', 'Construction', 'Konstrukcja'],
+  startLab: ['Тренировать конструкцию', 'Тренувати конструкцію', 'Practice this construction', 'Ćwicz tę konstrukcję'],
+  mixedTitle: ['Смешанная практика', 'Змішана практика', 'Mixed practice', 'Trening mieszany'],
+  mixedIntro: ['Чередуй конструкции и преобразовывай целые предложения.', 'Чергуючи різні конструкції, перебудовуй цілі речення.', 'Switch between constructions and transform whole sentences.', 'Ćwicz różne konstrukcje i przekształcaj całe zdania.'],
+  startMixed: ['Начать практику', 'Почати практику', 'Start mixed practice', 'Rozpocznij trening mieszany'],
+  viewProgress: ['Посмотреть прогресс', 'Переглянути прогрес', 'View progress', 'Zobacz postępy'],
+  auxiliary: ['Вспомогательный глагол', 'Допоміжне дієслово', 'Auxiliary verb', 'Czasownik posiłkowy'],
+  participle: ['Форма причастия', 'Форма дієприкметника', 'Participle form', 'Forma imiesłowu'],
+  agreement: ['Согласование', 'Узгодження', 'Agreement', 'Uzgadnianie'],
+  reflexiveVerbs: ['Возвратные глаголы', 'Зворотні дієслова', 'Pronominal verbs', 'Czasowniki zaimkowe'],
+  work: ['ИТ и работа', 'ІТ і робота', 'Tech and work', 'IT i praca'],
+  city: ['Руан и повседневная жизнь', 'Руан і повсякденне життя', 'Rouen and daily life', 'Rouen i życie codzienne'],
+  travel: ['Поезда и поездки', 'Потяги й подорожі', 'Trains and travel', 'Pociągi i podróże'],
+  errands: ['Покупки и бытовые дела', 'Покупки й побутові справи', 'Shopping and errands', 'Zakupy i codzienne sprawy'],
+  chooseAuxiliary: ['Выбери вспомогательный глагол.', 'Вибери допоміжне дієслово.', 'Choose the auxiliary verb.', 'Wybierz czasownik posiłkowy.'],
+  typeAuxiliary: ['Вставь вспомогательный глагол.', 'Впиши допоміжне дієслово.', 'Enter the auxiliary verb.', 'Wpisz czasownik posiłkowy.'],
+  chooseForm: ['Выбери форму глагола {verb}.', 'Вибери форму дієслова {verb}.', 'Choose the form of {verb}.', 'Wybierz formę czasownika {verb}.'],
+  typeForm: ['Впиши форму глагола {verb}.', 'Впиши форму дієслова {verb}.', 'Enter the form of {verb}.', 'Wpisz formę czasownika {verb}.'],
+  writeFrench: ['Напиши по-французски.', 'Напиши французькою.', 'Write in French.', 'Napisz po francusku.'],
+  rewrite: ['Перепиши в passé composé.', 'Перепиши в passé composé.', 'Rewrite in the passé composé.', 'Przekształć zdanie, używając passé composé.'],
+  tasks: ['Она закончила эти задачи. Начни с «Ces tâches».', 'Вона завершила ці завдання. Почни з «Ces tâches».', 'She finished these tasks. Start with “Ces tâches”.', 'Ona ukończyła te zadania. Zacznij od „Ces tâches”.'],
+  hands: ['Переведи фрагмент «руки, которые они (женщины) вымыли».', 'Переклади фрагмент «руки, які вони (жінки) вимили».', 'Translate “the hands they (the women) washed”.', 'Przetłumacz fragment „ręce, które one umyły”.'],
+} as const;
+
+export function translate(locale: Locale) {
+  return (key: keyof typeof messages) => messages[key][column[locale]];
+}
+
+type GrammarCopy = [title: string, explanation: string, mistake: string];
+const rules: Record<Skill, [GrammarCopy, GrammarCopy, GrammarCopy, GrammarCopy]> = {
+  avoir: [
+    ['Вспомогательный avoir', 'Большинство глаголов образуют passé composé с avoir.', 'Выбор avoir'],
+    ['Допоміжне avoir', 'Більшість дієслів утворюють passé composé з avoir.', 'Вибір avoir'],
+    ['Auxiliary avoir', 'Most verbs form the passé composé with avoir.', 'Choice of avoir'],
+    ['Czasownik posiłkowy avoir', 'Większość czasowników tworzy passé composé z avoir.', 'Wybór avoir'],
+  ],
+  etre: [
+    ['Вспомогательный être', 'С этим глаголом движения используется être. Причастие согласуется с подлежащим.', 'Выбор être'],
+    ['Допоміжне être', 'Із цим дієсловом руху вживається être. Дієприкметник узгоджується з підметом.', 'Вибір être'],
+    ['Auxiliary être', 'This verb of motion takes être. The past participle agrees with the subject.', 'Choice of être'],
+    ['Czasownik posiłkowy être', 'Ten czasownik ruchu łączy się z être. Imiesłów uzgadnia się z podmiotem.', 'Wybór être'],
+  ],
+  transitivity: [
+    ['Выбор по переходности', 'С прямым дополнением используется avoir. В этих примерах без прямого дополнения используется être.', 'Переходность и вспомогательный глагол'],
+    ['Вибір за перехідністю', 'Із прямим додатком вживається avoir. У цих прикладах без прямого додатка вживається être.', 'Перехідність і допоміжне дієслово'],
+    ['Auxiliary choice by transitivity', 'These verbs take avoir with a direct object and être without one in these examples.', 'Transitivity and auxiliary choice'],
+    ['Dobór czasownika posiłkowego według przechodniości', 'W tych przykładach czasownik przyjmuje avoir z dopełnieniem bliższym, a être bez niego.', 'Przechodniość a wybór czasownika posiłkowego'],
+  ],
+  irregular: [
+    ['Неправильные причастия', 'У этого глагола особая форма participe passé. Запомни её вместе с выражением.', 'Форма неправильного причастия'],
+    ['Неправильні дієприкметники', 'Це дієслово має особливу форму participe passé. Запам’ятай її разом із виразом.', 'Форма неправильного дієприкметника'],
+    ['Irregular past participles', 'This verb has an irregular past participle. Learn it as part of the expression.', 'Irregular participle form'],
+    ['Nieregularne imiesłowy', 'Ten czasownik ma nieregularną formę participe passé. Zapamiętaj ją razem z całym wyrażeniem.', 'Nieregularna forma imiesłowu'],
+  ],
+  subject: [
+    ['Согласование с подлежащим', 'После être у невозвратного глагола причастие согласуется с подлежащим в роде и числе.', 'Согласование с подлежащим'],
+    ['Узгодження з підметом', 'Після être у незворотного дієслова дієприкметник узгоджується з підметом у роді та числі.', 'Узгодження з підметом'],
+    ['Subject agreement', 'With être, a non-pronominal verb’s past participle agrees in gender and number with the subject.', 'Subject agreement'],
+    ['Uzgadnianie z podmiotem', 'Przy être imiesłów czasownika niezaimkowego uzgadnia się z podmiotem w rodzaju i liczbie.', 'Uzgadnianie z podmiotem'],
+  ],
+  preceding: [
+    ['COD перед причастием', 'С avoir причастие согласуется с прямым дополнением, если оно стоит перед ним.', 'Согласование с предшествующим COD'],
+    ['COD перед дієприкметником', 'З avoir дієприкметник узгоджується з прямим додатком, якщо той стоїть перед ним.', 'Узгодження з попереднім COD'],
+    ['Direct object before the participle', 'With avoir, the past participle agrees with a direct object that comes before it.', 'Agreement with a preceding direct object'],
+    ['Dopełnienie bliższe przed imiesłowem', 'Przy avoir imiesłów uzgadnia się z dopełnieniem bliższym, jeśli dopełnienie stoi przed nim.', 'Uzgadnianie z poprzedzającym dopełnieniem bliższym'],
+  ],
+  reflexive: [
+    ['Возвратное местоимение как COD', 'Здесь se служит прямым дополнением (COD). Оно стоит перед причастием, поэтому причастие согласуется с ним.', 'Согласование с возвратным COD'],
+    ['Зворотний займенник як COD', 'Тут se є прямим додатком (COD). Він стоїть перед дієприкметником, тому дієприкметник узгоджується з ним.', 'Узгодження зі зворотним COD'],
+    ['Reflexive pronoun as direct object', 'Here se is a direct object. Since it precedes the participle, the participle agrees with it.', 'Agreement with a reflexive direct object'],
+    ['Zaimek zwrotny jako dopełnienie bliższe', 'Tutaj se jest dopełnieniem bliższym. Stoi przed imiesłowem, więc imiesłów uzgadnia się z nim.', 'Uzgadnianie z zaimkiem zwrotnym jako dopełnieniem bliższym'],
+  ],
+  following: [
+    ['Возвратный глагол и COD после', 'Прямое дополнение стоит после причастия. Se здесь означает «себе», поэтому у причастия нет окончания согласования.', 'Лишнее согласование с COD после причастия'],
+    ['Зворотне дієслово й COD після нього', 'Прямий додаток стоїть після дієприкметника. Se тут означає «собі», тому дієприкметник не має закінчення узгодження.', 'Зайве узгодження з COD після дієприкметника'],
+    ['Pronominal verb with following direct object', 'The direct object comes after the participle and se is indirect, so the participle keeps its base form.', 'Agreement added with a following direct object'],
+    ['Czasownik zaimkowy z dopełnieniem bliższym po imiesłowie', 'Dopełnienie bliższe stoi po imiesłowie, a se jest dopełnieniem dalszym. Dlatego imiesłów zachowuje formę podstawową.', 'Zbędne uzgodnienie z dopełnieniem bliższym po imiesłowie'],
+  ],
+  indirect: [
+    ['Возвратное местоимение как COI', 'Глагол требует à, как в parler à или répondre à. Se служит косвенным дополнением (COI), поэтому согласования нет.', 'Лишнее согласование с возвратным COI'],
+    ['Зворотний займенник як COI', 'Дієслово вимагає à, як у parler à або répondre à. Se є непрямим додатком (COI), тому узгодження немає.', 'Зайве узгодження зі зворотним COI'],
+    ['Reflexive pronoun as indirect object', 'This verb takes à, as in parler à or répondre à. Se is an indirect object, so the participle keeps its base form.', 'Agreement added with a reflexive indirect object'],
+    ['Zaimek zwrotny jako dopełnienie dalsze', 'Ten czasownik wymaga à, jak w parler à lub répondre à. Se jest dopełnieniem dalszym, więc imiesłów zachowuje formę podstawową.', 'Zbędne uzgodnienie z zaimkiem zwrotnym jako dopełnieniem dalszym'],
+  ],
+  reflexivePreceding: [
+    ['Возвратный глагол и COD перед', 'Прямое дополнение представлено que и стоит перед причастием. Причастие согласуется с существительным, к которому относится que.', 'Согласование с COD в возвратной конструкции'],
+    ['Зворотне дієслово й COD перед ним', 'Прямий додаток, виражений que, стоїть перед дієприкметником. Дієприкметник узгоджується з іменником, до якого належить que.', 'Узгодження з COD у зворотній конструкції'],
+    ['Pronominal verb with preceding direct object', 'Que is a direct object that comes before the participle. The participle agrees with the noun that que refers to.', 'Direct-object agreement with a pronominal verb'],
+    ['Czasownik zaimkowy z dopełnieniem bliższym przed imiesłowem', 'Que pełni funkcję dopełnienia bliższego i stoi przed imiesłowem. Imiesłów uzgadnia się z rzeczownikiem, do którego odnosi się que.', 'Uzgadnianie z dopełnieniem bliższym przy czasowniku zaimkowym'],
+  ],
+};
+
+export function grammarText(locale: Locale, skill: Skill) {
+  const [title, explanation, mistake] = rules[skill][column[locale]];
+  return { title, explanation, mistake };
+}
